@@ -3,7 +3,7 @@
     "name": "io.github.DasRed/opencloud-mcp",
     "title": "OpenCloud",
     "description": "Browse, search, read, write and share files and spaces in OpenCloud. Read-only by default",
-    "version": "0.0.0",
+    "version": "1.0.0",
     "websiteUrl": "https://www.marco-starker.de/en/projects/opencloud-mcp/docs",
     "repository": {
         "source": "github",
@@ -12,7 +12,7 @@
     "packages": [
         {
             "registryType": "oci",
-            "identifier": "ghcr.io/dasred/opencloud-mcp:0.0.0",
+            "identifier": "ghcr.io/dasred/opencloud-mcp:1.0.0",
             "runtimeHint": "docker",
             "runtimeArguments": [
                 {

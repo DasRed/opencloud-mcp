@@ -1,6 +1,6 @@
 {
     "name": "@dasred/opencloud-mcp",
-    "version": "0.0.0",
+    "version": "1.0.0",
     "description": "Streamable HTTP MCP server for the OpenCloud API (files, search, sharing, spaces), packaged as a Docker image",
     "type": "module",
     "author": "Marco Starker",
