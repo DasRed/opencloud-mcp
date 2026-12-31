@@ -1,0 +1,126 @@
+{
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    "name": "io.github.DasRed/opencloud-mcp",
+    "title": "OpenCloud",
+    "description": "Browse, search, read, write and share files and spaces in OpenCloud. Read-only by default",
+    "version": "0.0.0",
+    "websiteUrl": "https://www.marco-starker.de/en/projects/opencloud-mcp/docs",
+    "repository": {
+        "source": "github",
+        "url": "https://github.com/DasRed/opencloud-mcp"
+    },
+    "packages": [
+        {
+            "registryType": "oci",
+            "identifier": "ghcr.io/dasred/opencloud-mcp:0.0.0",
+            "runtimeHint": "docker",
+            "runtimeArguments": [
+                {
+                    "type": "named",
+                    "name": "-p",
+                    "description": "Port mapping host:container. The URL below assumes host port 3000.",
+                    "default": "3000:3000",
+                    "isRequired": true
+                }
+            ],
+            "transport": {
+                "type": "streamable-http",
+                "url": "http://localhost:3000/mcp",
+                "headers": [
+                    {
+                        "name": "Authorization",
+                        "description": "\"Bearer <token>\", only needed when OPENCLOUD_MCP_AUTH_TOKEN is set",
+                        "isRequired": false,
+                        "isSecret": true
+                    }
+                ]
+            },
+            "environmentVariables": [
+                {
+                    "name": "OPENCLOUD_MCP_OPENCLOUD_URL",
+                    "description": "URL of OpenCloud as reachable from the container",
+                    "isRequired": true,
+                    "placeholder": "https://cloud.example.com"
+                },
+                {
+                    "name": "OPENCLOUD_MCP_OPENCLOUD_USERNAME",
+                    "description": "Login name of the OpenCloud user the app token belongs to",
+                    "isRequired": true,
+                    "placeholder": "claude"
+                },
+                {
+                    "name": "OPENCLOUD_MCP_OPENCLOUD_APP_TOKEN",
+                    "description": "App token of that user, not the password of the account",
+                    "isRequired": true,
+                    "isSecret": true
+                },
+                {
+                    "name": "OPENCLOUD_MCP_OPENCLOUD_TIMEOUT",
+                    "description": "Timeout of a request against OpenCloud in milliseconds",
+                    "format": "number",
+                    "default": "60000"
+                },
+                {
+                    "name": "OPENCLOUD_MCP_READ_ONLY",
+                    "description": "Only expose read-only tools",
+                    "format": "boolean",
+                    "default": "true",
+                    "choices": [
+                        "true",
+                        "false"
+                    ]
+                },
+                {
+                    "name": "OPENCLOUD_MCP_ADMIN_TOOLS",
+                    "description": "Expose the tools for users, groups and all spaces of the instance, needs an admin user",
+                    "format": "boolean",
+                    "default": "false",
+                    "choices": [
+                        "true",
+                        "false"
+                    ]
+                },
+                {
+                    "name": "OPENCLOUD_MCP_TOOL_GROUPS",
+                    "description": "Comma separated tool groups to expose (activity, apps, files, people, search, sharing, spaces, tags, trash, versions); empty exposes all",
+                    "placeholder": "files,search,spaces"
+                },
+                {
+                    "name": "OPENCLOUD_MCP_TOOLS_ALLOW",
+                    "description": "Comma separated tool names to keep, \"*\" as wildcard; empty keeps all",
+                    "placeholder": "list_*,read_file"
+                },
+                {
+                    "name": "OPENCLOUD_MCP_TOOLS_DENY",
+                    "description": "Comma separated tool names to remove, \"*\" as wildcard",
+                    "placeholder": "empty_trash,delete_*"
+                },
+                {
+                    "name": "OPENCLOUD_MCP_MAX_FILE_SIZE",
+                    "description": "Largest file in bytes that is read, uploaded or downloaded",
+                    "format": "number",
+                    "default": "10485760"
+                },
+                {
+                    "name": "OPENCLOUD_MCP_AUTH_TOKEN",
+                    "description": "Bearer token required on the MCP endpoint, empty disables the check",
+                    "isSecret": true
+                },
+                {
+                    "name": "OPENCLOUD_MCP_SERVER_LOG_LEVEL",
+                    "description": "Log level of the HTTP server (fatal, error, warn, info, debug, trace, silent)",
+                    "default": "info",
+                    "choices": [
+                        "fatal",
+                        "error",
+                        "warn",
+                        "info",
+                        "debug",
+                        "trace",
+                        "silent"
+                    ]
+                }
+            ]
+        }
+    ]
+}
